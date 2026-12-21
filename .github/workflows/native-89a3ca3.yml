@@ -1,0 +1,28 @@
+name: Frozen runfiles native smoke
+on:
+  push:
+    branches: [smoke/native-89a3ca3-6290922]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.repository == 'malt3/rules_img'
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: "1"
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/native-smoke
+      - name: Verify frozen registry and run native Bazel consumer
+        run: python3 -u .github/native-smoke/check.py
+        if: runner.os == 'macOS'
+      - name: Verify frozen registry and run native Bazel consumer
+        run: python -u .github/native-smoke/check.py
+        if: runner.os == 'Windows'
