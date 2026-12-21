@@ -30,6 +30,7 @@ PINS = {
     ),
 }
 BAZEL = {
+    ("macOS", "X64"): ("darwin-x86_64", "091ff8dd8ccda4cb0bd79af66b353d47d4f5d36de507fe0ac94c99ea918c17b3"),
     ("macOS", "ARM64"): ("darwin-arm64", "5bcb76f9e94651f1eeec72243a69b03b4cd589c104611c583a59d4abbf9ea15a"),
     ("Windows", "X64"): ("windows-x86_64.exe", "9047d4453819a4215b7f95f97f38d084fc199a62dc961bce2244a4b0c975304b"),
 }
